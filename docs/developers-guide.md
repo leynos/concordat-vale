@@ -46,6 +46,12 @@ both the missing-tool and present-tool paths.
 so `vale` must be on `PATH`; without it they error with
 `ValeBinaryNotFoundError`.
 
+`make lint` also runs `yamllint --strict` over every tracked YAML file
+(configured by `.yamllint.yml`) and `actionlint` over the workflows. Put
+yamllint 1.38.0 (`uv tool install 'yamllint==1.38.0'`) and actionlint 1.7.12 on
+`PATH`; the `Lint` workflow installs them with the shared `install-yaml-lint`
+action.
+
 CI installs the Vale release pinned in `.github/workflows/tests.yml`
 (`VALE_VERSION` and `VALE_SHA256`, currently 3.24.0) and checks the archive's
 SHA-256 before unpacking it, so a moved or replaced download fails the job
