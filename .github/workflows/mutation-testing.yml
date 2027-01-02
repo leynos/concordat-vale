@@ -27,6 +27,14 @@ jobs:
       id-token: write  # OIDC workflow-source resolution
     uses: leynos/shared-actions/.github/workflows/mutation-mutmut.yml@cf35217c1372ad9ab76a841fb642b84ee3b98da7
     with:
+      # The Vale harness tests drive a real Vale binary, installed as CI does.
+      setup-commands: |
+        archive="$RUNNER_TEMP/vale.tar.gz"
+        curl -fsSL -o "$archive" https://github.com/vale-cli/vale/releases/download/v3.24.0/vale_3.24.0_Linux_64-bit.tar.gz
+        echo "867534ddb678abca7f214bc4706ead0922bd5252ffe8035fc227013f66c8b214  $archive" | sha256sum -c -
+        mkdir -p "$RUNNER_TEMP/vale"
+        tar -xzf "$archive" -C "$RUNNER_TEMP/vale" vale
+        echo "$RUNNER_TEMP/vale" >> "$GITHUB_PATH"
       paths: "concordat_vale/"
       module-prefix-strip: ""
 
