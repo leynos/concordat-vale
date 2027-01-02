@@ -170,3 +170,10 @@ The owning 3.24.0 suite, documented 3.22.0 compatibility checks, and the 3.23.0
 consumer reproduction are distinct evidence. Completion on one workload does
 not establish warning parity with an earlier run that produced no report, a
 universal timing guarantee, a release, or consumer adoption.
+
+## Mutation testing
+
+`.github/workflows/mutation-testing.yml` runs mutmut daily over what changed, and
+over everything when started by hand, through the shared `shared-actions`
+workflow. It is informational: a surviving mutant points at a test gap and
+blocks nothing.
